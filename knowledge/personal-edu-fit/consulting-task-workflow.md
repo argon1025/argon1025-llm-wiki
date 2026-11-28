@@ -56,6 +56,9 @@ description: 컨설팅 업무 배정·상태 전이·산출물 완료·히스토
 - 대리 수정의 입력 상한은 과목 및 유형(subjectAndType) 코드 포인트 1~255자(공백만 불가), 마감 기한(dueDate) 실재하는 YYYY-MM-DD(2026-02-30 거부)임
 - 대리 수정의 전달 내용(message) 상한은 UTF-8 65,535 bytes이며 짝 없는 서로게이트도 저장함
 - 선생 마감 기한 변경(PATCH /api/teacher/tasks/:taskId/due-date)은 값이 바뀔 때만 행위자가 선생인 `신청 내용 수정: 마감 기한` REQUEST_UPDATED 히스토리를 남김
+- 원장·선생 업무 마감 기한(dueDate)을 마감일 변경 다이얼로그나 원장 대리 수정 폼에서 고르면 edu-fit-frontend는 오늘(KST) 이후 날짜만 고르게 하고 저장된 지난 날짜는 현재 값으로 유지·표시함 — edu-fit-backend는 지난 날짜도 받음
+
+정책 출처는 edu-fit-frontend 마감 기한 선택 결정(사용자 확인 2026-10-22, edu-fit-frontend@7bceb06 argon1025-20·@9196ee1 argon1025-22 feedback.md)이다.
 
 ### 상태 변경
 
@@ -81,6 +84,21 @@ description: 컨설팅 업무 배정·상태 전이·산출물 완료·히스토
 - 산출물은 업무당 하나이며 저장 즉시 원장·선생·학생 업무 상세의 deliverable과 원장 업무 수정·학생 요청 등록·수정 응답에 같은 값으로 실림
 - 산출물 행이 없으면 deliverable은 null이며 배정이 취소돼도 학생 상세에 남음
 - 산출물 파일 항목은 원장·선생 응답에만 uploaderId가 있고 학생 응답에는 없음
+
+### 산출물 작성 화면
+
+- edu-fit-frontend 산출물 작성 화면은 업무 상태(status)별로 아래 액션과 산출물 제목(title) 규칙을 주고 제목이 필수인 액션을 제목 없이 누르면 요청 없이 막음 — 완료 시 제목 필수는 edu-fit-backend가 검사하지 않음([검증 책임 분담](validation-responsibility.md))
+
+| 업무 상태 | 액션 | 산출물 제목(title) |
+|---|---|---|
+| 접수(RECEIVED, 원장 작성) | 취소·저장 | 선택 |
+| 진행 중(IN_PROGRESS) | 취소·저장·저장 후 완료 | '저장 후 완료'에만 필수 |
+| 완료(COMPLETED) | 취소·저장·진행 중으로 되돌리기('저장 후 완료' 숨김) | 완료를 유지하는 '저장'에도 필수 |
+
+- 원장이 접수(RECEIVED, 미배정) 업무의 산출물을 작성하면 edu-fit-frontend는 상태 변경 요청을 보내지 않음(의도된 동작) — 미배정 업무의 상태 변경은 edu-fit-backend가 409 TASK_NOT_ASSIGNED로 거부함
+- edu-fit-frontend 원장 산출물 작성 화면은 담당자(assignee)가 있고 로그인 원장이 담당자가 아닌 업무에만 '대리 편집' 배지를 보이며 본인 담당·미배정 접수 업무에는 보이지 않음
+
+정책 출처는 edu-fit-frontend 산출물 작성 화면 확정 결정(사용자 확인 2026-10-22, edu-fit-frontend@70727a4 argon1025-21 plan.md)이다.
 
 ## 코드값
 

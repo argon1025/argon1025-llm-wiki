@@ -11,6 +11,7 @@ description: 요청·댓글 첨부 파일을 업로드하거나 내려받는 화
 - 업로드 용량 초과 판정(isFileTooLarge)은 responseCode가 아니라 HTTP status 413으로 하고 사전 차단과 같은 실패로 매핑함 — 프록시가 envelope 없이 413을 줄 수 있음
 - 파일을 받기 직전 그 파일이 실린 응답을 다시 조회해 새 downloadUrl로 window.location.assign함 — 서명 다운로드 경로가 10분 뒤 만료됨
 - 받기 직전 다시 조회하는 응답은 요청 첨부·산출물·후속 탐구 파일이면 상세, 댓글 첨부면 댓글 목록임
+- 업로드 한도·실패 규칙을 바꾸면 useUploads와 묶음 업로드 훅(useUploadGroups)을 함께 고침 — useUploadGroups는 useUploads의 파일 추가 로직(항목 생성·20MB 사전 차단·진행·실패 매핑)을 묶음 key 단위로 다시 구현하고 fromFile·MAX_UPLOAD_BYTES만 공유함
 
 ## 함정
 

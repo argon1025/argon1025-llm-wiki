@@ -13,6 +13,7 @@ description: 학생·선생 관리 목록·수정 모달이나 담당 학생 목
 - 학생·선생 수정 모달은 404(STUDENT_NOT_FOUND·TEACHER_NOT_FOUND)면 모달을 닫고 목록·존재 조회 키(studentKeys.lists()·studentKeys.hasAny() 등)만 무효화하며 같은 토스트가 떠 있으면 다시 띄우지 않음
 - 학생·선생 관리 목록의 빈 상태는 활성만·검색어 없음·0건일 때만 includeInactive=true&limit=1 존재 조회(studentQueries.hasAny·teacherQueries.hasAny)로 등록 없음과 활성 없음을 가름
 - 선생 등록·수정 모달의 담당 과목 선택지(SubjectOption)는 활성 과목에 현재 담당 중인 삭제된 과목(deleted)을 '삭제됨'으로 더하며, 삭제된 과목은 해제만 가능하고 해제 뒤 다시 선택할 수 없음
+- 선생 등록·수정 모달의 삭제된 과목 표기(deleted)와 과목 없음 분기(MESSAGES.teachers.subjectNotFound)는 과목 관리 화면의 '과목이 삭제되지 않는다' 가정과 별개로 유지함 — 선생 응답의 담당 과목(subjects)에 삭제된 과목 이름이 올 수 있음([회원 관리](../member-management.md))
 - 선생 폼(useTeacherForm)이 보내는 subjectIds는 현재 선택지에 있는 ID만 담음 — 모달을 연 사이 삭제돼 404 뒤 선택지에서 빠진 과목이 해제 불가한 채 계속 전송되는 것을 막음
 
 ## 함정
