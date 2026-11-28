@@ -37,6 +37,12 @@ description: 수업 과목·탐구 축 마스터를 추가·수정·삭제·정�
 - 탐구 축 테이블(inquiry_axis)의 초기 8종은 국어 1·수학 2·영어 3·사회 4·과학 5·예체능 6·동아리 7·진로 8(이름 뒤 sort_order)로 생성 마이그레이션에서 삽입됨
 - 탐구 축 이름 수정은 그 축을 쓰는 요청·업무 표시에도 그대로 반영됨
 - edu-fit-frontend는 학생 요청 상세(GET /api/student/tasks/:taskId)의 탐구 축 이름을 활성 탐구 축 목록(GET /api/inquiry-axes)에서 axisId로 찾음 — 상세 응답은 축 이름 없이 axisId만 줌
+- edu-fit-frontend 원장 과목 관리 화면은 과목 삭제 기능을 두지 않고 목록 조회·추가·이름 수정만 제공함(의도된 동작)
+- edu-fit-frontend 수업 설정·시간표·수업 폼은 과목이 삭제되지 않는다고 가정해 삭제된 과목 상태와 '삭제됨' 표기를 두지 않음
+- edu-fit-frontend 과목 관리 화면의 과목 이름(name) 검증(validateSubjectName)은 이름이 공백만이거나 코드 포인트 50자를 넘으면 저장 요청 없이 막음 — edu-fit-backend는 코드 포인트 1~50자만 검사함
+- edu-fit-frontend 과목 관리 화면의 과목 이름 검증(validateSubjectName)은 앞뒤 공백 제거·대소문자 무시로 기존 과목 이름과 같으면 저장 요청 없이 막음(수정 중인 자기 과목 제외) — edu-fit-backend는 중복을 확인하지 않음
+
+과목 삭제 미지원·과목 이름 검증의 정책 출처는 edu-fit-frontend 60774b4 argon1025-39 feedback.md·plan.md 확정 결정(제공 기능·이름 검증), 1c9137b·5d09e23 argon1025-40·42 feedback.md(사용자 확인 2026-11-07)이다.
 
 ## 함정
 
