@@ -34,6 +34,7 @@ description: 수업 설정·시간표 수업을 저장·조회·삭제하거나 
 - 수업 개별 삭제도 소프트 삭제임
 - 회당 수업 시간은 분 단위 양의 정수이며 30분 등 배수를 강제하지 않음
 - 시수 대조는 백엔드 API 없이 edu-fit-frontend가 수업 설정의 주 횟수 × 회당 분과 기간 수업 조회 결과로 현지 주 기준 계산함
+- edu-fit-frontend 시간표(학생·선생·원장)의 주 시작 요일(WEEK_STARTS_ON)은 월요일이며 시수 대조와 기간 수업 조회의 주 경계도 이 주를 씀(사용자 확인 2026-11-06, edu-fit-frontend e239e44의 .ai-docs/workspace/argon1025-41/feedback.md)
 - 수업(Lesson)은 수업 설정(Course) 하나에 속한 실제 날짜·시간의 개별 수업이며 학생·선생·과목은 소속 수업 설정에서 정해지고 수업 자체에는 시작·종료 시각(startAt·endAt)과 강의실(room)만 있음
 - 기간 수업 조회(GET /api/{director|teacher|student}/lessons)는 시작 시각(startAt)이 [from, to)인 수업만 시작 시각 → ID 오름차순의 페이지 없는 배열로 반환함
 - 기간 수업 조회는 from 전에 시작해 구간과 겹치기만 하는 수업을 뺌 — 주간·월간 경계 수업이 두 구간에 중복되지 않음
@@ -63,7 +64,9 @@ description: 수업 설정·시간표 수업을 저장·조회·삭제하거나 
 
 ## 함정
 
-- edu-fit-backend는 같은 (학생, 과목, 담당 선생) 활성 수업 설정 중복과 주 횟수 1~7 범위를 막지 않고 edu-fit-frontend가 판단함
+- edu-fit-backend는 주 횟수 1~7 범위를 막지 않고 edu-fit-frontend가 막음
+- 같은 (학생, 과목, 담당 선생) 활성 수업 설정 중복은 edu-fit-backend와 edu-fit-frontend 모두 막지 않아 원장이 안내 없이 여러 개 등록할 수 있음(의도된 동작, 사용자 확인 2026-11-07, edu-fit-frontend 1c9137b·5d09e23의 .ai-docs/workspace/argon1025-40·42/feedback.md)
+- 수업 설정 조합 중복을 막지 않는 것은 [검증 책임 분담](validation-responsibility.md)에서 조합 중복을 edu-fit-frontend가 판단하는 규칙의 예외이며 이 조합에만 해당함(사용자 확인 2026-11-07, edu-fit-frontend 1c9137b의 .ai-docs/workspace/argon1025-40/feedback.md)
 - edu-fit-backend는 수업 저장 시 종료 > 시작만 검증하고 운영 시간(09:00~22:00)·30분 단위는 검증하지 않음(의도된 동작) — 운영 시간이 확장될 수 있어 시각을 자유롭게 저장하게 둠
 - edu-fit-backend는 수업 저장 시 학생 이중 배정을 검증하지 않음(의도된 동작)
 - edu-fit-backend는 수업 생성·수정에서 수업 설정 기간(startDate~endDate) 밖 시각과 비활성 학생·선생도 확인하지 않고 종료 > 시작과 설정 존재·역할 소유권만 검증함
@@ -71,3 +74,6 @@ description: 수업 설정·시간표 수업을 저장·조회·삭제하거나 
 - 선생이 타 선생 설정 courseId로 수업을 만들면 404 COURSE_NOT_FOUND이고, 타 선생 설정의 수업을 수정·삭제하면 403이 아닌 404 LESSON_NOT_FOUND임
 - 선생의 수업 조회에서 담당하지 않는 학생 studentId 필터는 빈 배열임
 - 수업 응답의 과목 이름(subject.name)은 삭제된 과목도 그대로 표시함
+- edu-fit-frontend(선생 내 시간표·원장 학생 시간표)는 수업 저장 시 종료 > 시작만 확인하고 운영 시간(09:00~22:00)·30분 단위(CLS-07)·학생 이중 배정(CLS-08)·수업 설정 기간 밖 날짜는 막지 않음(의도된 동작, 사용자 확인 2026-11-07, edu-fit-frontend 5d09e23·e2c6e18의 .ai-docs/workspace/argon1025-42·43/feedback.md)
+- edu-fit-frontend 수업 폼은 고른 날짜가 수업 설정 기간 밖이면 수업 설정 선택지에 '기간 밖'으로 표시만 함(사용자 확인 2026-11-07, edu-fit-frontend 5d09e23·e2c6e18의 .ai-docs/workspace/argon1025-42·43/feedback.md)
+- edu-fit-frontend 원장 수업 설정 삭제 확인(DirectorCourseDeleteDialog)은 연결 수업 건수를 표시하지 않고 고정 문구로 안내하며 edu-fit-backend는 수업 설정의 연결 수업 건수 API를 두지 않음(의도된 동작, 사용자 확인 2026-11-06, edu-fit-frontend 1c9137b의 .ai-docs/workspace/argon1025-40/feedback.md)
