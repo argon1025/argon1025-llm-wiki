@@ -61,6 +61,8 @@ description: shadcn 컴포넌트를 설치·수정·조합하거나 치수·radi
 - 화면 검증 스크립트는 링크 버튼(nativeButton={false} render={<Link />})을 a[href]나 getByRole('button')으로 찾음 — Base UI가 `<a role="button">`으로 렌더링해 getByRole('link')에 잡히지 않음
 - 범례(FieldLegend) 옆 안내 문구는 FieldLegend에 flex 클래스를 주지 않고 인라인 span으로 붙임 — `<legend>`에 flex를 주면 폭이 내용의 최소 폭으로 줄어 범례가 단어마다 줄바꿈됨
 - date-fns format의 locale에는 react-day-picker 10의 ko(react-day-picker/locale)를 그대로 넘기고 date-fns 로케일을 따로 import하지 않음 — DayPickerLocale이 DateFnsLocale을 확장함
+- 확인 창을 확인 버튼(AlertDialogAction)으로 처리하면 확인 처리에서 open 상태를 직접 닫음 — 공용 AlertDialogAction은 Base UI Close가 아닌 일반 Button이라 눌러도 창이 닫히지 않고 AlertDialogCancel만 창을 닫음
+- 공용 PopoverContent를 `shadcn add popover --overwrite`로 재설치하면 Positioner로 넘기던 anchor가 빠져 시간표 앵커 팝오버가 깨짐 — anchor 통과는 생성물 수정 범위 밖에서 승인받아 직접 더한 의도된 수정이라 재설치가 덮어씀
 
 ## 결정
 
