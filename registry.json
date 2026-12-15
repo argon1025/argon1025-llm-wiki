@@ -1,27 +1,24 @@
 {
   "domains": {
     "personal-claude-tooling": {
-      "description": "개인 Claude Code 플러그인·에이전트 도구 레포 모음",
+      "description": "Claude Code·Codex 개인 플러그인 설치와 배포, 위키 관리, 이슈·PR 작업",
       "repos": {
         "my-claude-plugin-market": {
           "remote": "https://github.com/argon1025/my-claude-plugin-market.git",
           "defaultBranch": "main",
-          "status": "active",
           "stack": [
-            "Claude Code 플러그인",
+            "Claude Code",
+            "Codex",
             "Markdown",
             "Python 3",
             "Bash"
           ],
-          "summary": "개인 AI Tools 프로젝트",
+          "summary": "Claude Code와 Codex에서 함께 쓰는 개인 플러그인 마켓플레이스",
           "responsibilities": [
-            "세션 시작 산출물 작성 규약 주입(better-communication)",
-            "PR 생성·AI 코드리뷰·리뷰 반영 스킬(pr-workflow)",
-            "계획 수립·실행 스킬과 작업 기록 규약(plan-workflow)",
-            "에이전트 위키 초기화·레포 등록·머지 반영·자료 반영 스킬(agent-wiki)",
-            "위키 문서 규약과 레포 지도 검증·세션 주입 스크립트(agent-wiki)",
-            "세션 시작 위키 로드 상태·최신화 실패·주입 한도 초과·작동 실패 사용자 알림(agent-wiki)",
-            "플러그인 마켓플레이스 등록 정보와 버전 관리"
+            "호스트별 마켓 카탈로그와 플러그인 매니페스트 관리",
+            "better-communication으로 세션에 한국어 응답·질문 규칙 주입",
+            "agent-wiki로 업무 위키 조회, 레포 등록, 초기 구성, 자료와 머지된 PR 반영",
+            "pancake로 이슈 사전 검토, 구현 계획, 개발과 검증, PR 생성·리뷰·리뷰 반영 지원"
           ],
           "hosts": {}
         }
