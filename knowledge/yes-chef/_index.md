@@ -2,11 +2,7 @@
 
 [전체 인덱스로 돌아가기](../_index.md) · [앱](https://github.com/argon1025/yes-chef) · [공식 마켓](https://github.com/argon1025/yes-chef-plugins)
 
-YesChef는 이슈·PR·메시지 한 건을 작업으로 관리하는 로컬 워크플로 앱이다. 에이전트와 플러그인이 맡은 단계를 실행하고, 엔진이 순서와 상태를 관리한다. [출처: yes-chef@b6a8628 `README.md`, `docs/requirements.md` 역할 분담]
-
-[개발 가이드](../../references/yes-chef/b6a8628/AGENT.md) · [요구사항](../../references/yes-chef/b6a8628/requirements.md) · [설계 결정](../../references/yes-chef/b6a8628/architecture.md) · [API 표](../../references/yes-chef/b6a8628/api.md) · [용어집](../../references/yes-chef/b6a8628/glossary.md) · [리팩터링 기록](../../references/yes-chef/b6a8628/refactoring.md)
-
-위 자료는 [등록 당시의 기준본](../../references/yes-chef/b6a8628/README.md)이다. 이후 변경은 아래 주제별 본문과 출처에서 확인한다.
+YesChef는 이슈·PR·메시지 한 건을 작업으로 관리하는 로컬 워크플로 앱이다. 에이전트와 플러그인이 맡은 단계를 실행하고, 엔진이 순서와 상태를 관리한다. [출처: yes-chef `README.md`, 요구사항 역할 분담]
 
 ## 처음 쓰기와 작업 찾기
 

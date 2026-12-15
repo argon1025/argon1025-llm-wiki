@@ -5,7 +5,7 @@ description: 로컬 요청이 거절되거나 실시간 연결이 끊겼을 때 
 
 # 로컬 API와 이벤트 동기화
 
-화면과 CLI가 같은 엔진에 연결됐는지 `GET /api/health`의 `port`부터 확인한다. 앱은 `127.0.0.1`에서만 수신하고 사용자 인증은 하지 않는다. 같은 컴퓨터의 다른 계정도 호출할 수 있다. [출처: yes-chef@b6a8628 `docs/architecture.md` AP-2~AP-4·AA-1~AA-2, `packages/core/src/http/server.ts`, `packages/core/src/http/system-routes.ts`]
+화면과 CLI가 같은 엔진에 연결됐는지 `GET /api/health`의 `port`부터 확인한다. 앱은 `127.0.0.1`에서만 수신하고 사용자 인증은 하지 않는다. 같은 컴퓨터의 다른 계정도 호출할 수 있다. [출처: yes-chef 설계 AP-2~AP-4·AA-1~AA-2, `packages/core/src/http/server.ts`, `packages/core/src/http/system-routes.ts`]
 
 ## 응답별 다음 조치
 
@@ -19,14 +19,21 @@ description: 로컬 요청이 거절되거나 실시간 연결이 끊겼을 때 
 | `200` | 워크플로 검증은 `errors`, 프로필 버튼은 `ok`, 도우미 실행은 상태와 이벤트도 확인한다. |
 | `500` | 엔진이 처리하지 못한 오류다. 응답의 `error.code`와 `message`를 확인한다. |
 
-[출처: yes-chef@b6a8628 [요청·응답 표](../../references/yes-chef/b6a8628/api.md), `packages/core/src/http/origin-guard.ts`, `packages/core/src/http/errors.ts`, `packages/core/src/http/conversation-routes.ts`, `packages/core/src/http/plugin-routes.ts`, `packages/core/src/engine/create-task.ts`, `packages/core/src/triggers/cron.ts`]
+[출처: yes-chef `packages/core/src/http/app.ts`, `packages/core/src/http/origin-guard.ts`, `packages/core/src/http/errors.ts`, `packages/core/src/http/conversation-routes.ts`, `packages/core/src/http/plugin-routes.ts`, `packages/core/src/engine/create-task.ts`, `packages/core/src/triggers/cron.ts`]
 
 ## 실시간 연결 복구
 
-`GET /api/stream`의 `message`에서 `data`를 JSON으로 읽어 `type`별로 처리한다. 서버는 시작 시 `connected`, 15초마다 `heartbeat` 주석을 보낸다. 이벤트 ID와 과거 이벤트 재전송은 제공하지 않는다. [출처: yes-chef@b6a8628 `packages/core/src/http/stream-route.ts`]
+`GET /api/stream`의 `message`에서 `data`를 JSON으로 읽어 `type`별로 처리한다. 서버는 시작 시 `connected`, 15초마다 `heartbeat` 주석을 보낸다. 이벤트 ID와 과거 이벤트 재전송은 제공하지 않는다. [출처: yes-chef `packages/core/src/http/stream-route.ts`]
 
 1. 화면은 1초부터 최대 30초까지 간격을 두 배씩 늘려 재연결한다.
 2. 연결이 복구되면 조회 캐시를 무효화하고 구독 중인 쿼리를 즉시 다시 요청한다.
-3. 대화 기록은 작업·도우미별 마지막 `seq`를 `after`에 넣어 보충한다. `limit`은 작업 기록만 지원하며 앞에 0이 없는 양의 정수를 받는다.
+3. 작업·도우미별 마지막 `seq`를 `after`에 넣어 그 다음 기록부터 읽는다. 생략하면 순번이 0보다 큰 기록을 읽는다. `limit`은 작업 기록만 지원하며 앞에 0이 없는 양의 정수를 받는다.
 
-[출처: yes-chef@b6a8628 `packages/view/src/api/stream.ts`, `packages/view/src/api/sync.ts`, `packages/core/src/http/conversation-routes.ts`, [이벤트 조회 예시](../../references/yes-chef/b6a8628/api.md#작업)]
+마지막으로 받은 순번이 20이면 다음과 같이 요청한다. 작업 기록은 최대 50건, 도우미 대화는 남은 기록 전체를 받는다.
+
+```http
+GET /api/tasks/:id/events?after=20&limit=50
+GET /api/chats/:id/events?after=20
+```
+
+[출처: yes-chef `packages/view/src/api/stream.ts`, `packages/view/src/api/sync.ts`, `packages/core/src/http/conversation-routes.ts`, `packages/core/src/store/journal.ts`]
