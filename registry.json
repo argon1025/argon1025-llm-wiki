@@ -23,6 +23,51 @@
           "hosts": {}
         }
       }
+    },
+    "yes-chef": {
+      "description": "로컬 워크플로 설계·실행, 에이전트 제어, 데스크톱 앱과 공식 플러그인 개발·배포",
+      "repos": {
+        "yes-chef": {
+          "remote": "https://github.com/argon1025/yes-chef.git",
+          "defaultBranch": "main",
+          "stack": [
+            "TypeScript",
+            "Node.js",
+            "pnpm",
+            "Electron",
+            "Hono",
+            "React",
+            "React Flow",
+            "Vitest"
+          ],
+          "summary": "에이전트와 플러그인이 맡은 작업의 진행과 사용자 개입을 관리하는 로컬 워크플로 앱",
+          "responsibilities": [
+            "워크플로 정의 검증, 트리거 호출과 작업 생성, 노드 실행과 결과 전달",
+            "Claude·Codex 세션, 질문·승인·완료 확인, 중지와 재시작 후 복구",
+            "그래프 편집기, 대시보드, 작업 대화와 워크플로 도우미 제공",
+            "로컬 HTTP API·SSE와 CLI 제공, Electron 패키징과 릴리스 확인",
+            "플러그인 마켓 조회, 설치·호환성 검사, 프로필과 플러그인 실행 환경 관리"
+          ],
+          "hosts": {}
+        },
+        "yes-chef-plugins": {
+          "remote": "https://github.com/argon1025/yes-chef-plugins.git",
+          "defaultBranch": "main",
+          "stack": [
+            "JavaScript",
+            "Node.js",
+            "JSON",
+            "Telegram Bot API"
+          ],
+          "summary": "YesChef 공식 플러그인 마켓과 배포용 플러그인 패키지",
+          "responsibilities": [
+            "플러그인 매니페스트와 번역 검증, 버전·파일 해시를 담은 마켓 인덱스 생성",
+            "텔레그램 봇의 메시지·파일 전송, 진행 상황 수정, 질문·답변과 메시지 목록 제공",
+            "데이터 소스와 노드를 구현하는 개발 가이드, 예제 워크플로와 테스트 관리"
+          ],
+          "hosts": {}
+        }
+      }
     }
   }
 }
